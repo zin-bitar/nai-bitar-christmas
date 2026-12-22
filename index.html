@@ -197,14 +197,17 @@ button { font: inherit; cursor: pointer; }
 .shot { margin: 0 0 18px; break-inside: avoid; background: var(--paper); color: var(--ink); padding: 10px 10px 12px; box-shadow: 0 18px 36px -22px rgba(0,0,0,.65); transform: rotate(var(--r, 0deg)); transition: transform .3s ease; display: grid; gap: 8px; min-width: 0; }
 .shot:hover { transform: rotate(0deg) scale(1.02); position: relative; z-index: 1; }
 .shot button { padding: 0; border: 0; background: none; display: block; width: 100%; cursor: zoom-in; }
-.shot img { width: 100%; height: auto; display: block; }
+.shot img, .shot video { width: 100%; height: auto; display: block; }
+.shot .sub { display: block; font-weight: 400; font-size: .85rem; opacity: .75; margin-top: 2px; }
+.shot .quote { font-family: var(--script); font-size: 1.35rem; font-weight: 400; line-height: 1.1; }
 .shot figcaption { font-size: .92rem; font-weight: 600; line-height: 1.35; }
 .credit { font-size: .7rem; font-weight: 400; opacity: .7; display: block; margin-top: 3px; }
 .credit a { text-decoration: underline; text-underline-offset: 2px; }
 .wide .credit { position: absolute; right: 8px; bottom: 6px; background: rgba(0,0,0,.6); color: #fff; padding: 2px 6px; opacity: 1; }
 dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: min(1100px, 94vw); max-height: 92vh; }
 dialog.lightbox::backdrop { background: rgba(0,0,0,.85); }
-dialog.lightbox img { max-width: 100%; max-height: 84vh; display: block; border: 4px solid #fff; }
+dialog.lightbox img, dialog.lightbox video { max-width: 100%; max-height: 84vh; display: block; border: 4px solid #fff; }
+dialog.lightbox [hidden] { display: none; }
 dialog.lightbox p { color: #fff; margin-top: 8px; font-weight: 600; }
 dialog.lightbox button { position: absolute; top: 8px; right: 8px; border: 0; background: #fff; color: #111; border-radius: 999px; padding: 6px 12px; font-weight: 800; }
 
@@ -235,7 +238,7 @@ footer { padding-block: 24px 40px; border-top: 2px solid var(--fg); font-size: .
     <button type="button" class="quiet" id="quiet">Come in quietly</button>
   </div>
 </div>
-<dialog class="lightbox" id="lightbox"><img alt=""><p></p><button type="button" id="lbClose">Close</button></dialog>
+<dialog class="lightbox" id="lightbox"><img alt=""><video muted loop playsinline hidden></video><p></p><button type="button" id="lbClose">Close</button></dialog>
 <div class="wrap">
   <header class="bar">
     <span class="mark">NAI BITAR</span>
@@ -285,6 +288,21 @@ footer { padding-block: 24px 40px; border-top: 2px solid var(--fg); font-size: .
           </div>
           <p class="from" style="opacity:.8;font-size:.9rem">When a song ends, the site flips to the next album on its own.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="photos" aria-labelledby="us-h">
+      <h2 id="us-h">Behind the music</h2>
+      <p>Forget the band for a second. These are the real ones. Tap any photo to see it big.</p>
+      <div class="wall" id="usWall">
+        <figure class="shot" style="--r:-1.4deg"><button type="button"><img src="img/us/holds-up-cube.jpg" alt="Nai's science project: a wooden frame with a string and a spool that holds up a small wooden block" width="788" height="1400" loading="lazy"></button>
+          <figcaption><span class="quote">“It holds up cube.”</span><span class="sub">The science project. It does, in fact, hold up cube.</span></figcaption></figure>
+        <figure class="shot" style="--r:1.2deg"><button type="button"><img src="img/us/us-eating.jpg" alt="A family selfie at a store cafeteria table, with poutine and meatballs on a tray" width="1400" height="1050" loading="lazy"></button>
+          <figcaption><span class="quote">Us eating.</span><span class="sub">Meatballs on poutine, with a tiny Swedish flag on top.</span></figcaption></figure>
+        <figure class="shot" style="--r:-.8deg"><button type="button" aria-label="Play the thumbs-up clip big"><video src="img/us/thumbs-up.mp4" poster="img/us/thumbs-up.jpg" width="960" height="540" muted loop playsinline preload="metadata" aria-label="A short clip of Nai giving a thumbs up at a family dinner"></video></button>
+          <figcaption><span class="quote">Thumbs up.</span><span class="sub">Dinner has been officially approved.</span></figcaption></figure>
+        <figure class="shot" style="--r:1.6deg"><button type="button"><img src="img/us/pink-hair.jpg" alt="Nai with bright pink streaks in her dark hair, smiling and pointing at her head" width="724" height="1086" loading="lazy"></button>
+          <figcaption><span class="quote">“mentally illness”</span><span class="sub">The pink hair era.</span></figcaption></figure>
       </div>
     </section>
 
@@ -559,16 +577,25 @@ footer { padding-block: 24px 40px; border-top: 2px solid var(--fg); font-size: .
   }
 
   // Photo lightbox
-  const lb = document.getElementById('lightbox');
-  document.getElementById('wall').addEventListener('click', (e) => {
+  const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbVid = lb.querySelector('video');
+  const openShot = (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    const img = b.querySelector('img'), cap = b.parentElement.querySelector('figcaption');
-    lb.querySelector('img').src = img.src; lb.querySelector('img').alt = img.alt;
+    const img = b.querySelector('img'), vid = b.querySelector('video'), cap = b.parentElement.querySelector('figcaption');
+    lbImg.hidden = !!vid; lbVid.hidden = !vid;
+    if (vid) { lbVid.src = vid.currentSrc || vid.src; lbVid.poster = vid.poster; lbVid.setAttribute('aria-label', vid.getAttribute('aria-label')); lbVid.play().catch(() => {}); }
+    else { lbImg.src = img.src; lbImg.alt = img.alt; }
     lb.querySelector('p').textContent = cap.firstChild.textContent.trim();
     lb.showModal();
-  });
+  };
+  document.getElementById('wall').addEventListener('click', openShot);
+  document.getElementById('usWall').addEventListener('click', openShot);
   document.getElementById('lbClose').addEventListener('click', () => lb.close());
   lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('close', () => lbVid.pause());
+  const clip = document.querySelector('#usWall video');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => { if (en.isIntersecting) clip.play().catch(() => {}); else clip.pause(); }, { threshold: 0.25 }).observe(clip);
+  }
 
   // Order planner
   const items = [
