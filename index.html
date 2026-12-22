@@ -187,12 +187,10 @@ button { font: inherit; cursor: pointer; }
 @keyframes eq { to { height: 100%; } }
 .swatch small { display: block; font-weight: 600; font-size: .72rem; opacity: .9; margin-top: 2px; }
 
-/* Band photos */
+/* Photo wall */
 .photos { padding-block: 40px 56px; border-top: 2px solid var(--fg); display: grid; gap: 18px; }
 .photos h2 { font-size: clamp(2.4rem, 8vw, 4.6rem); }
 .photos > p { max-width: 56ch; }
-.wide { margin: 6px 0 0; position: relative; }
-.wide img { width: 100%; height: auto; aspect-ratio: 16 / 6; object-fit: cover; display: block; border: 3px solid var(--fg); }
 .wall { columns: 3 260px; column-gap: 18px; margin-top: 8px; }
 .shot { margin: 0 0 18px; break-inside: avoid; background: var(--paper); color: var(--ink); padding: 10px 10px 12px; box-shadow: 0 18px 36px -22px rgba(0,0,0,.65); transform: rotate(var(--r, 0deg)); transition: transform .3s ease; display: grid; gap: 8px; min-width: 0; }
 .shot:hover { transform: rotate(0deg) scale(1.02); position: relative; z-index: 1; }
@@ -201,9 +199,6 @@ button { font: inherit; cursor: pointer; }
 .shot .sub { display: block; font-weight: 400; font-size: .85rem; opacity: .75; margin-top: 2px; }
 .shot .quote { font-family: var(--script); font-size: 1.35rem; font-weight: 400; line-height: 1.1; }
 .shot figcaption { font-size: .92rem; font-weight: 600; line-height: 1.35; }
-.credit { font-size: .7rem; font-weight: 400; opacity: .7; display: block; margin-top: 3px; }
-.credit a { text-decoration: underline; text-underline-offset: 2px; }
-.wide .credit { position: absolute; right: 8px; bottom: 6px; background: rgba(0,0,0,.6); color: #fff; padding: 2px 6px; opacity: 1; }
 dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: min(1100px, 94vw); max-height: 92vh; }
 dialog.lightbox::backdrop { background: rgba(0,0,0,.85); }
 dialog.lightbox img, dialog.lightbox video { max-width: 100%; max-height: 84vh; display: block; border: 4px solid #fff; }
@@ -293,7 +288,7 @@ footer { padding-block: 24px 40px; border-top: 2px solid var(--fg); font-size: .
 
     <section class="photos" aria-labelledby="us-h">
       <h2 id="us-h">Behind the music</h2>
-      <p>Forget the band for a second. These are the real ones. Tap any photo to see it big.</p>
+      <p>The real ones. Tap any photo to see it big.</p>
       <div class="wall" id="usWall">
         <figure class="shot" style="--r:-1.4deg"><button type="button"><img src="img/us/holds-up-cube.jpg" alt="Nai's science project: a wooden frame with a string and a spool that holds up a small wooden block" width="788" height="1400" loading="lazy"></button>
           <figcaption><span class="quote">“It holds up cube.”</span><span class="sub">The science project. It does, in fact, hold up cube.</span></figcaption></figure>
@@ -303,33 +298,6 @@ footer { padding-block: 24px 40px; border-top: 2px solid var(--fg); font-size: .
           <figcaption><span class="quote">Thumbs up.</span><span class="sub">Dinner has been officially approved.</span></figcaption></figure>
         <figure class="shot" style="--r:1.6deg"><button type="button"><img src="img/us/pink-hair.jpg" alt="Nai with bright pink streaks in her dark hair, smiling and pointing at her head" width="724" height="1086" loading="lazy"></button>
           <figcaption><span class="quote">“mentally illness”</span><span class="sub">The pink hair era.</span></figcaption></figure>
-      </div>
-    </section>
-
-    <section class="photos" aria-labelledby="photos-h">
-      <h2 id="photos-h">The band</h2>
-      <p>Rivers, Brian, Scott and Pat, live and loud since 1992. Tap any photo to see it big.</p>
-      <figure class="wide">
-        <img src="img/weezer/confetti.jpg" alt="Weezer's light-up W logo glowing blue over a stage buried in confetti" width="1600" height="592" loading="lazy">
-        <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Weezer_(36596500890).jpg" target="_blank" rel="noopener">David Lee</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></span>
-      </figure>
-      <div class="wall" id="wall">
-        <figure class="shot" style="--r:-1.2deg"><button type="button"><img src="img/weezer/band-2026.jpg" alt="The four members of Weezer posing together on a rooftop" width="1400" height="934" loading="lazy"></button>
-          <figcaption>The whole band, 2026. Still naming albums after colors.<span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Weezer2.2026.jpg" target="_blank" rel="noopener">Colleen Sturtevant</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>
-        <figure class="shot" style="--r:1.6deg"><button type="button"><img src="img/weezer/sombrero.jpg" alt="Rivers Cuomo playing guitar on stage wearing a sombrero" width="1000" height="1000" loading="lazy"></button>
-          <figcaption>Rivers in a sombrero. El Scorcho, literally.<span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Weezer_(36816510716).jpg" target="_blank" rel="noopener">David Lee</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></span></figcaption></figure>
-        <figure class="shot" style="--r:-2deg"><button type="button"><img src="img/weezer/rivers.jpg" alt="Rivers Cuomo in a striped cardigan and sunglasses playing a green guitar" width="800" height="1000" loading="lazy"></button>
-          <figcaption>Rivers, 2023. Cardigan game unmatched.<span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Rivers_Cuomo.jpg" target="_blank" rel="noopener">Rickmunroe01</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>
-        <figure class="shot" style="--r:1deg"><button type="button"><img src="img/weezer/red-album.jpg" alt="Weezer on stage in matching red jumpsuits" width="1200" height="900" loading="lazy"></button>
-          <figcaption>Red Album era, 2008. Matching jumpsuits. Iconic.<span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Weezer_(Oct_2008)_040.jpg" target="_blank" rel="noopener">Christeen</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></span></figcaption></figure>
-        <figure class="shot" style="--r:-1deg"><button type="button"><img src="img/weezer/blue-wall.jpg" alt="A Brooklyn wall painted solid blue with four outlined figures, like the Blue Album cover" width="1200" height="900" loading="lazy"></button>
-          <figcaption>A wall in Brooklyn painted as the Blue Album cover. Somebody gets it.<span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Weezer_wall_in_Brooklyn,_NY.jpg" target="_blank" rel="noopener">Gel Gems</a>, public domain</span></figcaption></figure>
-        <figure class="shot" style="--r:.8deg"><button type="button"><img src="img/weezer/three-guitars.jpg" alt="Three members of Weezer playing guitars side by side under stage lights" width="1200" height="800" loading="lazy"></button>
-          <figcaption>Three guitars, one riff, 2017.<span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Weezer_(36822221322).jpg" target="_blank" rel="noopener">David Lee</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></span></figcaption></figure>
-        <figure class="shot" style="--r:-1.6deg"><button type="button"><img src="img/weezer/flying-w.jpg" alt="Weezer's giant flying W sign lit up above the band on stage" width="1200" height="900" loading="lazy"></button>
-          <figcaption>The flying W, 2005.<span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Weezer3.jpg" target="_blank" rel="noopener">James from Somerville</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></span></figcaption></figure>
-        <figure class="shot" style="--r:1.4deg"><button type="button"><img src="img/weezer/bow.jpg" alt="Weezer lined up at the front of the stage taking a bow" width="1200" height="800" loading="lazy"></button>
-          <figcaption>Taking a bow, 2017. Encore pending.<span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Weezer_(36993829365).jpg" target="_blank" rel="noopener">David Lee</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></span></figcaption></figure>
       </div>
     </section>
 
@@ -587,7 +555,6 @@ footer { padding-block: 24px 40px; border-top: 2px solid var(--fg); font-size: .
     lb.querySelector('p').textContent = cap.firstChild.textContent.trim();
     lb.showModal();
   };
-  document.getElementById('wall').addEventListener('click', openShot);
   document.getElementById('usWall').addEventListener('click', openShot);
   document.getElementById('lbClose').addEventListener('click', () => lb.close());
   lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
